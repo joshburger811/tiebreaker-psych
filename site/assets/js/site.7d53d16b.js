@@ -61,7 +61,8 @@ const LEADS_SHEET_KEY = 'tbp-site-3432a99104288c4e';
 const sendLeadToSheet = (data, leadId) => {
   try {
     const age = data.get('athlete-age');
-    const answers = [data.get('sport'), age && `Athlete age: ${age}`, data.get('message')].filter(Boolean).join('; ');
+    const heard = data.get('heard-about');
+    const answers = [data.get('sport'), age && `Athlete age: ${age}`, heard && `Heard about us: ${heard}`, data.get('message')].filter(Boolean).join('; ');
     fetch(LEADS_SHEET_URL, {
       method: 'POST',
       mode: 'no-cors',
