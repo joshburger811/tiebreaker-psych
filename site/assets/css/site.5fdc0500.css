@@ -539,3 +539,22 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .pricing-note .pricing-note-link:hover { text-decoration: underline; }
 .price-card .price { margin-bottom: .35rem; }
 .price-card .per-session { color: var(--ink); font-weight: 600; margin: 0 0 1rem; }
+
+/* "As featured in" row */
+.trust:has(+ .featured) { border-bottom: 0; }
+.featured { border-bottom: 1px solid var(--line); background: #fff; }
+.featured-row { display: flex; align-items: center; gap: 1.25rem 2rem; padding-block: 1.1rem 1.5rem; flex-wrap: wrap; }
+.featured-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
+.featured-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 2.25rem; flex: 1; }
+.fw { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; color: #8a909a; text-decoration: none; transition: color .2s; }
+.fw:hover, .fw:focus-visible { color: var(--ink); }
+.fw-serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: -.01em; }
+.fw-italic { font-style: italic; }
+.featured-more { margin-left: auto; white-space: nowrap; }
+@media (max-width: 640px) {
+  .featured-row { gap: .75rem; padding-block: .9rem 1.4rem; }
+  .featured-list { gap: .35rem 1.4rem; flex-basis: 100%; }
+  .fw { font-size: 1.1rem; }
+  .fw-serif { font-size: 1.25rem; }
+  .featured-more { margin-left: 0; }
+}
