@@ -97,7 +97,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .hero-points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: nowrap; gap: .5rem 1.1rem; color: var(--muted); font-size: .95rem; }
 .hero-points li { white-space: nowrap; }
 @media (max-width: 1180px) and (min-width: 921px) { .hero-points { font-size: .86rem; gap: .5rem .8rem; } }
-@media (max-width: 640px) { .hero-points { flex-wrap: wrap; } }
+@media (max-width: 640px) { .hero-points { flex-direction: column; align-items: flex-start; gap: .5rem; } }
 .hero-points li { display: inline-flex; align-items: center; gap: .45em; }
 .hero-points svg { color: var(--brand); }
 .hero-media { position: relative; }
