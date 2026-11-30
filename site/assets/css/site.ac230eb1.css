@@ -566,3 +566,9 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
   .fw-serif { font-size: 1.25rem; }
   .featured-more { margin-left: 0; }
 }
+
+/* Homepage: "Meet Josh" section */
+.split-media-portrait img { aspect-ratio: 4 / 5; object-position: 50% 20%; max-width: 420px; }
+@media (max-width: 920px) {
+  .split-media-portrait img { aspect-ratio: 1; object-position: 50% 18%; max-width: 220px; border-radius: 50%; margin: 0 auto; }
+}
