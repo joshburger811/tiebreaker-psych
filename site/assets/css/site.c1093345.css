@@ -94,7 +94,10 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .hero { padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem); background: radial-gradient(1200px 500px at 85% -10%, var(--brand-soft), transparent 60%); }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 1.75rem; }
-.hero-points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--muted); font-size: .95rem; }
+.hero-points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: nowrap; gap: .5rem 1.1rem; color: var(--muted); font-size: .95rem; }
+.hero-points li { white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 921px) { .hero-points { font-size: .86rem; gap: .5rem .8rem; } }
+@media (max-width: 640px) { .hero-points { flex-direction: column; align-items: flex-start; gap: .5rem; } }
 .hero-points li { display: inline-flex; align-items: center; gap: .45em; }
 .hero-points svg { color: var(--brand); }
 .hero-media { position: relative; }
@@ -185,6 +188,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .field select { appearance: none; -webkit-appearance: none; padding-right: 2.75rem; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230e1116' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.1rem; }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--ink); background: #fff; box-shadow: 0 0 0 4px rgba(14, 17, 22, .06); }
 .field.invalid input, .field.invalid textarea { border-color: var(--brand); }
+.field-check input { max-width: 9rem; }
 .hp { position: absolute; left: -9999px; }
 .form-note { font-size: .85rem; color: var(--muted); margin: 0; }
 .form-status { margin: 0; font-weight: 600; font-size: .95rem; }
@@ -475,6 +479,9 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .t-photo-tennis { object-position: 30% 45%; }
 .page-testimonials .t-masonry .t-card { position: relative; padding-top: 2.6rem; border-color: transparent; box-shadow: var(--shadow); border-top: 4px solid var(--brand); }
 .page-testimonials .t-card::before { content: '\201C'; position: absolute; top: .35rem; left: 1.6rem; font: 800 3.6rem/1 var(--display); color: var(--brand); opacity: .9; }
+/* "See reviews on Google" sits halfway between the last testimonial and the section below. */
+.page-testimonials .reviews-link { margin: clamp(1.75rem, 5.2vw, 4.2rem) 0 0; }
+.page-testimonials .t-reviews-section { padding-bottom: clamp(3rem, 4.5vw, 3.75rem); }
 @media (max-width: 920px) {
   .t-hero { grid-template-columns: minmax(0, 1fr); }
   .t-photos { height: clamp(240px, 60vw, 380px); }

@@ -307,21 +307,68 @@ document.addEventListener('click', (e) => {
     const status = form.querySelector('[data-form-status]');
     const submitBtn = form.querySelector('[type="submit"]');
     let sending = false;
+    const shownAt = Date.now();
+    // Visible spam check: a simple sum with random numbers, e.g. "what is 3 + 4?".
+    const checkInput = form.querySelector('[data-check-answer]');
+    let checkAnswer = '';
+    if (checkInput) {
+      const x = 2 + Math.floor(Math.random() * 7);
+      const y = 1 + Math.floor(Math.random() * 8);
+      checkAnswer = String(x + y);
+      const q = form.querySelector('[data-check-q]');
+      if (q) q.textContent = `${x} + ${y}`;
+    }
+    let touched = false;
+    ['input', 'keydown', 'pointerdown', 'touchstart', 'change'].forEach((t) => form.addEventListener(t, () => { touched = true; }, { passive: true }));
+    // When the invisible check stops a request, Josh gets an email with what was typed (once per
+    // visit), so a real person is never lost. If they send again, a normal request follows too.
+    let blockedReported = false;
+    const reportBlocked = () => {
+      if (blockedReported || !form.getAttribute('action')) return;
+      blockedReported = true;
+      try {
+        const d = new FormData(form);
+        d.delete('human-check');
+        d.set('subject', 'Spam check stopped an intro request - please check if it is a real person');
+        d.set('Note', 'The invisible spam check stopped this request (sent too fast, with no typing or tapping), and the visitor was asked to send again. If they did, you will also get a normal request. If this looks like a real person, contact them.');
+        d.set('Came from', leadSource);
+        d.set('Page', location.pathname);
+        fetch(form.action, { method: 'POST', body: d, headers: { Accept: 'application/json' }, keepalive: true }).catch(() => {});
+      } catch { /* never get in the way of the page */ }
+    };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       // Ignore repeat clicks/taps while a request is already being sent.
       if (sending) return;
       let ok = true;
       form.querySelectorAll('[required]').forEach((el) => {
-        const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+        const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value))
+          || (el === checkInput && el.value.trim() !== checkAnswer);
         el.closest('.field').classList.toggle('invalid', bad);
         if (bad) ok = false;
       });
       status.className = 'form-status';
-      if (!ok) { status.textContent = 'Please fill in the highlighted fields.'; status.classList.add('err'); return; }
+      if (!ok) {
+        const wrongSum = checkInput && checkInput.value.trim() && checkInput.value.trim() !== checkAnswer;
+        status.textContent = wrongSum && form.querySelectorAll('.field.invalid').length === 1
+          ? 'Please check your answer to the spam check.'
+          : 'Please fill in the highlighted fields.';
+        status.classList.add('err');
+        return;
+      }
       if (form.botcheck && form.botcheck.checked) return;
-
+      // Invisible spam check (forms marked data-spam-check): real visitors take more than a
+      // few seconds and type or tap in the form; simple spam bots fill it instantly without
+      // either. Nothing to tick or solve. If it trips, the visitor is just asked to send again.
+      if (form.hasAttribute('data-spam-check') && (!touched || Date.now() - shownAt < 3000)) {
+        status.textContent = 'Please wait a moment, then send again.';
+        status.classList.add('err');
+        touched = true;
+        reportBlocked();
+        return;
+      }
       const data = new FormData(form);
+      data.delete('human-check');
       // Intro requests (not Speak) say where the visitor came from, in the subject and the email.
       const isLead = form.dataset.adsConversion !== 'off';
       const leadId = newLeadId();
