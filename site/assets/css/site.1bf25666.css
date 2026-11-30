@@ -575,3 +575,20 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
   .service-actions-3 { flex-wrap: nowrap; gap: .4rem; }
   .service-actions-3 .btn { font-size: .85rem; padding: .8rem; gap: .35em; }
 }
+
+/* Pricing page: tighter spacing */
+.page-pricing .page-hero { padding: clamp(1.75rem, 3.5vw, 2.75rem) 0 clamp(1rem, 2vw, 1.5rem); }
+.page-pricing .page-hero .eyebrow { margin-bottom: .6rem; }
+.page-pricing .page-hero .lede { margin-bottom: 0; }
+.page-pricing .pricing-section { padding: .5rem 0 clamp(2rem, 4vw, 3rem); }
+.page-pricing .price-card { padding: 1.4rem 1.5rem; }
+.page-pricing .price-card .per-session { margin-bottom: .6rem; }
+.page-pricing .pricing-details { margin-top: 1.75rem; }
+.page-pricing .pricing-details h2 { margin: 1.25rem 0 .35rem; }
+.page-pricing .pricing-details h2:first-child { margin-top: 0; }
+.page-pricing .pricing-details p { margin-bottom: 0; }
+.page-pricing .pay-list { margin-top: .5rem; }
+.page-pricing .faq-cta { margin-top: 2rem; }
+.page-pricing .faq-cta h2 { margin-bottom: .35rem; }
+.page-pricing .faq-cta p { margin: 0 0 1rem; }
+@media (max-width: 820px) { .page-pricing .pricing-grid { gap: .9rem; } }
