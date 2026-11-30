@@ -26,12 +26,14 @@
 /* Draft team-program content (page-only styles) */
 .draft-tag { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border-radius: 6px; background: #fff3c4; color: #6b5200; font-size: .72rem; font-weight: 600; letter-spacing: .02em; vertical-align: middle; white-space: nowrap; }
 .team-secondary { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
-.team-formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.team-section { padding: 0 0 2.5rem; }
+.team-section .section-head { margin-bottom: 1.5rem; }
+.team-formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .team-format { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; }
 .team-format .tf-len { display: block; color: var(--brand); font-weight: 600; font-size: .85rem; margin-bottom: .35rem; }
 .team-format h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
 .team-format p { margin: 0; color: var(--muted); font-size: .95rem; }
-.team-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.team-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .team-facts strong { display: block; color: var(--ink); margin-bottom: .25rem; }
 .team-facts p { margin: 0; color: var(--muted); font-size: .93rem; }
 @media (max-width: 920px) { .team-formats { grid-template-columns: 1fr; } .team-facts { grid-template-columns: 1fr 1fr; } }
@@ -106,7 +108,7 @@
   </div>
 </section>
 
-<section class="section section-tint" id="teams">
+<section class="section team-section" id="teams">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Teams &amp; organizations</p>
@@ -127,7 +129,7 @@
   </div>
 </section>
 
-<section class="section" id="team-proposal">
+<section class="section team-section" id="team-proposal">
   <div class="container form-split">
     <div class="form-intro">
       <p class="eyebrow">Team proposal</p>
