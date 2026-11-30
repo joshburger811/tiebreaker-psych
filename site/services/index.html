@@ -22,6 +22,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.1bf25666.css">
 
+<style>
+/* Team programs and team proposal form (page-only styles) */
+.team-secondary { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.team-section { padding: 0 0 2.5rem; }
+.team-section .section-head { margin-bottom: 1.5rem; }
+.team-formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.team-format { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; }
+.team-format .tf-len { display: block; color: var(--brand); font-weight: 600; font-size: .85rem; margin-bottom: .35rem; }
+.team-format h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.team-format p { margin: 0; color: var(--muted); font-size: .95rem; }
+.team-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.team-facts strong { display: block; color: var(--ink); margin-bottom: .25rem; }
+.team-facts p { margin: 0; color: var(--muted); font-size: .93rem; }
+@media (max-width: 920px) { .team-formats { grid-template-columns: 1fr; } .team-facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .team-facts { grid-template-columns: 1fr; } .team-secondary .btn { flex: 1 1 100%; } }
+</style>
 </head>
 <body class="page-services">
 
@@ -80,13 +96,72 @@
         <ul class="chips">
           <li>Leadership development</li><li>Communication</li><li>Handling setbacks</li><li>Team goal-setting</li><li>Team cohesion</li>
         </ul>
-        <div class="service-actions service-actions-3">
-          <a class="btn btn-primary" href="tel:+12038140342" data-cta="group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.8l1.4 4.2-2 1.4a11 11 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Call/Text Josh to Discuss Next Steps</a>
-          <a class="btn btn-primary" href="mailto:Josh@TiebreakerPsych.com" data-cta="group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Email Josh to Learn More</a>
-          <a class="btn btn-primary" href="/speak">Invite Josh to speak</a>
-        </div>
+        <a class="btn btn-primary" href="#team-proposal">Request a team proposal <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="team-secondary">
+            <a class="btn btn-ghost btn-sm" href="tel:+12038140342" data-cta="group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.8l1.4 4.2-2 1.4a11 11 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Call/Text Josh</a>
+            <a class="btn btn-ghost btn-sm" href="mailto:Josh@TiebreakerPsych.com?subject=Team%20program%20inquiry" data-cta="group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Email Josh</a>
+            <a class="btn btn-ghost btn-sm" href="/speak">Invite Josh to speak</a>
+          </div>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="section team-section" id="teams">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Teams &amp; organizations</p>
+      <h2>How team programs work</h2>
+      <p>Every program is built around your team&rsquo;s season, goals and level. Most teams choose one of these formats.</p>
+    </div>
+    <div class="team-formats">
+      <article class="team-format"><span class="tf-len">60&ndash;90 minutes</span><h3>Single workshop</h3><p>One focused session on a topic such as confidence, handling pressure or team communication. A good fit for preseason or before a big event.</p></article>
+      <article class="team-format"><span class="tf-len">4&ndash;6 weekly sessions</span><h3>Workshop series</h3><p>A short series that builds mental skills step by step, with exercises athletes practice between sessions.</p></article>
+      <article class="team-format"><span class="tf-len">Full season</span><h3>Season-long support</h3><p>Regular team sessions through the season, plus check-ins with coaches and optional one-on-one time for athletes.</p></article>
+    </div>
+    <div class="team-facts">
+      <div><strong>Group size</strong><p>Whole rosters, position groups or captains and leaders.</p></div>
+      <div><strong>Where</strong><p>On Zoom, or in person where travel allows.</p></div>
+      <div><strong>For coaches</strong><p>A plan agreed with you before the first session and a short debrief after.</p></div>
+      <div><strong>Pricing</strong><p>A custom quote based on format and group size. Invoices available for schools and organizations.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section team-section" id="team-proposal">
+  <div class="container form-split">
+    <div class="form-intro">
+      <p class="eyebrow">Team proposal</p>
+      <h2>Request a team proposal</h2>
+      <p>Tell Josh about your team and he&rsquo;ll get back to you with a suggested program and quote you can share with your athletic director or board.</p>
+    </div>
+    <div class="form-card">
+<form class="intro-form" data-intro-form data-ads-conversion="off" data-ga-event="team_request" data-success="Thanks! Josh will be in touch soon with ideas for your team." action="https://api.web3forms.com/submit" method="POST" novalidate>
+  <input type="hidden" name="access_key" value="a82c8269-57c3-4bc4-a717-26ce466a59ac">
+  <input type="hidden" name="subject" value="New team program request">
+  <input type="hidden" name="from_name" value="Tiebreaker Psych website">
+  <div class="field-row">
+    <label class="field"><span>Full name</span><input type="text" name="full-name" autocomplete="name" required></label>
+    <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+  </div>
+  <div class="field-row">
+    <label class="field"><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" required></label>
+    <label class="field"><span>School, team or organization</span><input type="text" name="organization" autocomplete="organization" required></label>
+  </div>
+  <div class="field-row">
+    <label class="field"><span>Sport and level</span><input type="text" name="sport-level" placeholder="e.g. Varsity tennis" required></label>
+    <label class="field"><span>Number of athletes</span><input type="text" name="roster-size" inputmode="numeric" required></label>
+  </div>
+  <div class="field-row">
+    <label class="field"><span>Format you&rsquo;re interested in</span><select name="format" required><option value="">Choose one</option><option>Single workshop</option><option>Workshop series</option><option>Season-long support</option><option>Not sure yet</option></select></label>
+    <label class="field"><span>Season dates <em>(if known)</em></span><input type="text" name="season-dates"></label>
+  </div>
+  <label class="field"><span>What would you like your team to work on?</span><textarea name="message" rows="4" required></textarea></label>
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <button class="btn btn-primary btn-block" type="submit">Request my proposal <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+</form>
+    </div>
   </div>
 </section>
 
