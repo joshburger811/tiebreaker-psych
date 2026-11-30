@@ -569,3 +569,6 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 
 /* Homepage: "For parents" section */
 .section-note { max-width: 680px; margin: 2rem 0 0; color: var(--muted); font-size: 1.05rem; }
+
+/* Footer: speaking invite */
+.footer-speak { margin-top: .5rem; }
