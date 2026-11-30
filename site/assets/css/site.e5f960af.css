@@ -22,7 +22,7 @@
 html { -webkit-text-size-adjust: 100%; }
 /* Smooth scrolling only once the visitor interacts, so arriving on a #link jumps straight there. */
 html.smooth-scroll { scroll-behavior: smooth; }
-#get-started { scroll-margin-top: 90px; }
+#get-started { scroll-margin-top: 76px; padding-top: clamp(2rem, 3.5vw, 2.75rem); }
 body { margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.65; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
 img, video, iframe { max-width: 100%; display: block; }
 img { height: auto; }
