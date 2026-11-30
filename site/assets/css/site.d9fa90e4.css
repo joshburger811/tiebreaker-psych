@@ -569,3 +569,9 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 
 /* Homepage: "For parents" section */
 .section-note { max-width: 680px; margin: 2rem 0 0; color: var(--muted); font-size: 1.05rem; }
+
+/* Services: Teams & organizations buttons on one line on wider screens */
+@media (min-width: 1200px) {
+  .service-actions-3 { flex-wrap: nowrap; gap: .4rem; }
+  .service-actions-3 .btn { font-size: .85rem; padding: .8rem; gap: .35em; }
+}
