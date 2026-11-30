@@ -478,6 +478,9 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .t-photo-tennis { object-position: 30% 45%; }
 .page-testimonials .t-masonry .t-card { position: relative; padding-top: 2.6rem; border-color: transparent; box-shadow: var(--shadow); border-top: 4px solid var(--brand); }
 .page-testimonials .t-card::before { content: '\201C'; position: absolute; top: .35rem; left: 1.6rem; font: 800 3.6rem/1 var(--display); color: var(--brand); opacity: .9; }
+/* "See reviews on Google" sits halfway between the last testimonial and the section below. */
+.page-testimonials .reviews-link { margin: clamp(1.75rem, 5.2vw, 4.2rem) 0 0; }
+.page-testimonials .t-reviews-section { padding-bottom: clamp(3rem, 4.5vw, 3.75rem); }
 @media (max-width: 920px) {
   .t-hero { grid-template-columns: minmax(0, 1fr); }
   .t-photos { height: clamp(240px, 60vw, 380px); }
