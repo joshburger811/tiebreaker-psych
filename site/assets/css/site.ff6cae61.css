@@ -319,8 +319,13 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .pod-list li > div > span { color: var(--muted); font-size: .88rem; line-height: 1.4; }
 .pod-tile { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 10px; background: var(--ink); color: #fff; font: 800 .9rem var(--display); letter-spacing: .02em; }
 .press-band { background: #fff; color: var(--muted); padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
-.press-band-grid { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
-.press-band-grid > * + * { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 3vw, 2.5rem); }
+.press-band-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
+.press-band-grid > :first-child { grid-column: 1 / -1; }
+.press-band-grid > * + * + * { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 3vw, 2.5rem); }
+.press-band-grid article { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.press-band-grid article > .text-link { align-self: start; justify-self: start; }
+.press-band h3 { text-wrap: balance; }
+.press-band article:has(a[href*="racquetmag.com"]) h3 { max-width: 12em; }
 .press-band h2 { color: var(--ink); font-size: clamp(1.6rem, 2.6vw, 2rem); }
 .press-band h3 { color: var(--ink); font-size: 1.02rem; margin-bottom: .5rem; }
 .press-band p { margin-bottom: .75rem; }
@@ -407,7 +412,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
   .tiq-copy { grid-column: 1 / -1; }
   .tiq-stats { border-left: 0; padding-left: 0; }
   .episode-grid, .pod-list, .press-band-grid { grid-template-columns: 1fr; }
-  .press-band-grid > * + * { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .press-band-grid > * + *, .press-band-grid > * + * + * { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
   .talk-list { grid-template-columns: 1fr 1fr; gap: 1.75rem 0; }
   .talk-list li:nth-child(odd) { padding-left: 0; border-left: 0; }
 }
