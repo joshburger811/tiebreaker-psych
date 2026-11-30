@@ -302,13 +302,14 @@ document.addEventListener('click', (e) => {
   }
 
   // Intro-session form.
-  const HCAPTCHA_SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
-  const resetCaptcha = (el) => { try { if (el && window.hcaptcha && el.dataset.widgetId !== undefined) window.hcaptcha.reset(el.dataset.widgetId); } catch { /* ignore */ } };
   const form = document.querySelector('[data-intro-form]');
   if (form) {
     const status = form.querySelector('[data-form-status]');
     const submitBtn = form.querySelector('[type="submit"]');
     let sending = false;
+    const shownAt = Date.now();
+    let touched = false;
+    ['input', 'keydown', 'pointerdown', 'touchstart', 'change'].forEach((t) => form.addEventListener(t, () => { touched = true; }, { passive: true }));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       // Ignore repeat clicks/taps while a request is already being sent.
@@ -322,28 +323,16 @@ document.addEventListener('click', (e) => {
       status.className = 'form-status';
       if (!ok) { status.textContent = 'Please fill in the highlighted fields.'; status.classList.add('err'); return; }
       if (form.botcheck && form.botcheck.checked) return;
-      // Invisible spam check (hCaptcha, using Web3Forms' site key so Web3Forms can verify it).
-      // Most visitors see nothing; hCaptcha only shows a quick puzzle if something looks automated.
-      const captcha = form.querySelector('[data-captcha-invisible]');
-      let captchaToken = '';
-      if (captcha && window.hcaptcha) {
-        sending = true;
-        try {
-          if (captcha.dataset.widgetId === undefined) {
-            captcha.dataset.widgetId = window.hcaptcha.render(captcha, { sitekey: HCAPTCHA_SITEKEY, size: 'invisible' });
-          }
-          const res = await window.hcaptcha.execute(captcha.dataset.widgetId, { async: true });
-          captchaToken = (res && res.response) || '';
-        } catch {
-          sending = false;
-          status.textContent = 'Please try sending again.';
-          status.classList.add('err');
-          return;
-        }
-        sending = false;
+      // Invisible spam check (forms marked data-spam-check): real visitors take more than a
+      // few seconds and type or tap in the form; simple spam bots fill it instantly without
+      // either. Nothing to tick or solve. If it trips, the visitor is just asked to send again.
+      if (form.hasAttribute('data-spam-check') && (!touched || Date.now() - shownAt < 3000)) {
+        status.textContent = 'Please wait a moment, then send again.';
+        status.classList.add('err');
+        touched = true;
+        return;
       }
       const data = new FormData(form);
-      if (captchaToken) data.set('h-captcha-response', captchaToken);
       // Intro requests (not Speak) say where the visitor came from, in the subject and the email.
       const isLead = form.dataset.adsConversion !== 'off';
       const leadId = newLeadId();
@@ -362,7 +351,6 @@ document.addEventListener('click', (e) => {
           if (!r.ok || res.success === false) throw new Error();
           const userData = leadUserData(data.get('email'), data.get('phone'));
           form.reset();
-          resetCaptcha(captcha);
           // Forms with data-thanks go to that thank-you page once the request is sent.
           const thanks = form.dataset.thanks;
           if (isLead) sendLeadToSheet(data, leadId);
@@ -370,8 +358,6 @@ document.addEventListener('click', (e) => {
           status.textContent = form.dataset.success || 'Thanks! Josh will be in touch soon to schedule your free session.';
           status.classList.add('ok');
         } catch {
-          // A check can only be used once, so ask for a fresh one before they try again.
-          resetCaptcha(captcha);
           status.textContent = 'Something went wrong. Please email Josh@TiebreakerPsych.com or call/text (203) 814-0342.';
           status.classList.add('err');
         } finally {
