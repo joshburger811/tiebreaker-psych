@@ -566,3 +566,6 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
   .fw-serif { font-size: 1.25rem; }
   .featured-more { margin-left: 0; }
 }
+
+/* Homepage: "For parents" section */
+.section-note { max-width: 680px; margin: 2rem 0 0; color: var(--muted); font-size: 1.05rem; }
