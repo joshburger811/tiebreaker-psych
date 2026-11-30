@@ -20,7 +20,8 @@ if (adsOn) {
 }
 // ChatGPT ads (OpenAI Ads Manager) measurement pixel, for the "tiebreakerpsych.com" data source.
 // Same rule as Google: only runs on the live site. The pixel reads the ad-click ID (oppref) from
-// the landing page address itself; the only event sent is lead_created, after an intro request.
+// the landing page address itself. Events sent: lead_created after an intro request, and the
+// custom events phone_call, text_message and email_click when a visitor taps Call, Text or an email link.
 const OPENAI_PIXEL_ID = '3DpW9MFf1bi1inCq2GebWX';
 if (adsOn) {
   !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -32,6 +33,12 @@ const chatgptLead = (id = newLeadId()) => {
     if (!adsOn || !window.oaiq) return;
     window.oaiq('measure', 'lead_created', { type: 'customer_action' }, { event_id: id });
   } catch { /* tracking must never get in the way of the form */ }
+};
+const chatgptContact = (name) => {
+  try {
+    if (!adsOn || !window.oaiq) return;
+    window.oaiq('measure', 'custom', { type: 'custom' }, { custom_event_name: name, event_id: newLeadId() });
+  } catch { /* tracking must never get in the way of the page */ }
 };
 // Where the visitor came from, shown as "Came from" in each request email and in the leads
 // sheet: "ChatGPT ad", "Google ad" or "Website". A click on one of our ads is remembered in
@@ -120,6 +127,7 @@ const ADS_TEXT_LABEL = 'gGafCJC3tLodEISajKEC';
 const trackContact = (label) => {
   if (adsOn) gtag('event', 'conversion', { send_to: `${ADS_CONVERSION.id}/${label}` });
   gaEvent('phone_call', { method: label === ADS_TEXT_LABEL ? 'text' : 'call' });
+  chatgptContact(label === ADS_TEXT_LABEL ? 'text_message' : 'phone_call');
 };
 // Google Ads conversions carried over from the Wix site: email link clicks, and the
 // Services page buttons for a free individual session and for group sessions.
@@ -135,7 +143,7 @@ document.addEventListener('click', (e) => {
     adsConversion(ADS_CTA_LABELS[cta]);
     gaEvent(`cta_free_${cta}_session`);
   }
-  if (href.startsWith('mailto:')) { adsConversion(ADS_EMAIL_LABEL); gaEvent('email_contact'); }
+  if (href.startsWith('mailto:')) { adsConversion(ADS_EMAIL_LABEL); gaEvent('email_contact'); chatgptContact('email_click'); }
   else if (/^https:\/\/(www\.)?(facebook|instagram|linkedin)\.com\//.test(href)) gaEvent('outbound_social', { link_url: href });
 });
 
