@@ -320,6 +320,17 @@ document.addEventListener('click', (e) => {
       status.className = 'form-status';
       if (!ok) { status.textContent = 'Please fill in the highlighted fields.'; status.classList.add('err'); return; }
       if (form.botcheck && form.botcheck.checked) return;
+      // Forms with the "I am human" check (hCaptcha, through Web3Forms) need it ticked first.
+      const captcha = form.querySelector('.h-captcha');
+      const resetCaptcha = () => { try { if (captcha && window.hcaptcha) window.hcaptcha.reset(); } catch { /* ignore */ } };
+      if (captcha) {
+        const token = form.querySelector('[name="h-captcha-response"]');
+        if (!token || !token.value) {
+          status.textContent = 'Please tick the "I am human" box above, then send again.';
+          status.classList.add('err');
+          return;
+        }
+      }
 
       const data = new FormData(form);
       // Intro requests (not Speak) say where the visitor came from, in the subject and the email.
@@ -340,6 +351,7 @@ document.addEventListener('click', (e) => {
           if (!r.ok || res.success === false) throw new Error();
           const userData = leadUserData(data.get('email'), data.get('phone'));
           form.reset();
+          resetCaptcha();
           // Forms with data-thanks go to that thank-you page once the request is sent.
           const thanks = form.dataset.thanks;
           if (isLead) sendLeadToSheet(data, leadId);
@@ -347,6 +359,8 @@ document.addEventListener('click', (e) => {
           status.textContent = form.dataset.success || 'Thanks! Josh will be in touch soon to schedule your free session.';
           status.classList.add('ok');
         } catch {
+          // A check can only be used once, so ask for a fresh one before they try again.
+          resetCaptcha();
           status.textContent = 'Something went wrong. Please email Josh@TiebreakerPsych.com or call/text (203) 814-0342.';
           status.classList.add('err');
         } finally {

@@ -189,6 +189,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--ink); background: #fff; box-shadow: 0 0 0 4px rgba(14, 17, 22, .06); }
 .field.invalid input, .field.invalid textarea { border-color: var(--brand); }
 .hp { position: absolute; left: -9999px; }
+.captcha-row { margin: 4px 0 14px; min-height: 78px; max-width: 100%; overflow: hidden; }
 .form-note { font-size: .85rem; color: var(--muted); margin: 0; }
 .form-status { margin: 0; font-weight: 600; font-size: .95rem; }
 .form-status.ok { color: #1d7a46; }
