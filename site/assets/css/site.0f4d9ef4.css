@@ -117,7 +117,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .section-cta { padding-top: 0; }
 .section-tight { padding-top: clamp(2rem, 4vw, 3rem); }
 /* Homepage: less blank space between sections. */
-.page-home .section { padding: clamp(2.75rem, 5.5vw, 4rem) 0; }
+.page-home .section { padding: clamp(2rem, 4vw, 3rem) 0; }
 .page-home #get-started { padding-top: clamp(1.75rem, 3vw, 2.25rem); }
 .section-tint { background: var(--tint); }
 .section-dark { background: var(--ink); color: #c9ced6; }
@@ -567,5 +567,11 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
   .featured-more { margin-left: 0; }
 }
 
-/* Homepage: "Sound familiar?" section */
+/* Homepage: "Sound familiar?" and "For parents" sections */
 .section-note { max-width: 680px; margin: 2rem 0 0; color: var(--muted); font-size: 1.05rem; }
+
+/* Homepage: "Meet Josh" section */
+.split-media-portrait img { aspect-ratio: 4 / 5; object-position: 50% 20%; max-width: 420px; }
+@media (max-width: 920px) {
+  .split-media-portrait img { aspect-ratio: 1; object-position: 50% 18%; max-width: 220px; border-radius: 50%; margin: 0 auto; }
+}
