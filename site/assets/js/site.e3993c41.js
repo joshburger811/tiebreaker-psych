@@ -320,6 +320,22 @@ document.addEventListener('click', (e) => {
     }
     let touched = false;
     ['input', 'keydown', 'pointerdown', 'touchstart', 'change'].forEach((t) => form.addEventListener(t, () => { touched = true; }, { passive: true }));
+    // When the invisible check stops a request, Josh gets an email with what was typed (once per
+    // visit), so a real person is never lost. If they send again, a normal request follows too.
+    let blockedReported = false;
+    const reportBlocked = () => {
+      if (blockedReported || !form.getAttribute('action')) return;
+      blockedReported = true;
+      try {
+        const d = new FormData(form);
+        d.delete('human-check');
+        d.set('subject', 'Spam check stopped an intro request - please check if it is a real person');
+        d.set('Note', 'The invisible spam check stopped this request (sent too fast, with no typing or tapping), and the visitor was asked to send again. If they did, you will also get a normal request. If this looks like a real person, contact them.');
+        d.set('Came from', leadSource);
+        d.set('Page', location.pathname);
+        fetch(form.action, { method: 'POST', body: d, headers: { Accept: 'application/json' }, keepalive: true }).catch(() => {});
+      } catch { /* never get in the way of the page */ }
+    };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       // Ignore repeat clicks/taps while a request is already being sent.
@@ -335,7 +351,7 @@ document.addEventListener('click', (e) => {
       if (!ok) {
         const wrongSum = checkInput && checkInput.value.trim() && checkInput.value.trim() !== checkAnswer;
         status.textContent = wrongSum && form.querySelectorAll('.field.invalid').length === 1
-          ? 'Please check your answer to the quick check.'
+          ? 'Please check your answer to the spam check.'
           : 'Please fill in the highlighted fields.';
         status.classList.add('err');
         return;
@@ -348,6 +364,7 @@ document.addEventListener('click', (e) => {
         status.textContent = 'Please wait a moment, then send again.';
         status.classList.add('err');
         touched = true;
+        reportBlocked();
         return;
       }
       const data = new FormData(form);
