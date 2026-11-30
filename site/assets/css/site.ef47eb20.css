@@ -592,3 +592,23 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .page-pricing .faq-cta h2 { margin-bottom: .35rem; }
 .page-pricing .faq-cta p { margin: 0 0 1rem; }
 @media (max-width: 820px) { .page-pricing .pricing-grid { gap: .9rem; } }
+
+/* Header with Pricing and FAQ in the menu: switch the phone/email to icons and tighten the links so everything fits on one line. */
+@media (min-width: 761px) and (max-width: 1500px) {
+  .header-inner { gap: 1rem; }
+  .nav a { padding: .5rem .6rem; }
+  .header-contact { flex-direction: row; gap: .5rem; }
+  .header-contact .header-phone { justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); background: #fff; border-radius: 12px; }
+  .header-contact .header-phone svg { width: 20px; height: 20px; }
+  .header-contact .header-phone span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 761px) and (max-width: 1240px) {
+  .header-actions .btn { display: none; }
+  .nav a { padding: .5rem .45rem; font-size: .9rem; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .header-inner { gap: .5rem; }
+  .nav { gap: 0; }
+  .nav a { padding: .5rem .3rem; font-size: .84rem; }
+  .brand img { height: 30px; }
+}
