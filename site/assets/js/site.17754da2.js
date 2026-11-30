@@ -308,6 +308,16 @@ document.addEventListener('click', (e) => {
     const submitBtn = form.querySelector('[type="submit"]');
     let sending = false;
     const shownAt = Date.now();
+    // Visible spam check: a simple sum with random numbers, e.g. "what is 3 + 4?".
+    const checkInput = form.querySelector('[data-check-answer]');
+    let checkAnswer = '';
+    if (checkInput) {
+      const x = 2 + Math.floor(Math.random() * 7);
+      const y = 1 + Math.floor(Math.random() * 8);
+      checkAnswer = String(x + y);
+      const q = form.querySelector('[data-check-q]');
+      if (q) q.textContent = `${x} + ${y}`;
+    }
     let touched = false;
     ['input', 'keydown', 'pointerdown', 'touchstart', 'change'].forEach((t) => form.addEventListener(t, () => { touched = true; }, { passive: true }));
     form.addEventListener('submit', async (e) => {
@@ -316,12 +326,20 @@ document.addEventListener('click', (e) => {
       if (sending) return;
       let ok = true;
       form.querySelectorAll('[required]').forEach((el) => {
-        const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+        const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value))
+          || (el === checkInput && el.value.trim() !== checkAnswer);
         el.closest('.field').classList.toggle('invalid', bad);
         if (bad) ok = false;
       });
       status.className = 'form-status';
-      if (!ok) { status.textContent = 'Please fill in the highlighted fields.'; status.classList.add('err'); return; }
+      if (!ok) {
+        const wrongSum = checkInput && checkInput.value.trim() && checkInput.value.trim() !== checkAnswer;
+        status.textContent = wrongSum && form.querySelectorAll('.field.invalid').length === 1
+          ? 'Please check your answer to the quick check.'
+          : 'Please fill in the highlighted fields.';
+        status.classList.add('err');
+        return;
+      }
       if (form.botcheck && form.botcheck.checked) return;
       // Invisible spam check (forms marked data-spam-check): real visitors take more than a
       // few seconds and type or tap in the form; simple spam bots fill it instantly without
@@ -333,6 +351,7 @@ document.addEventListener('click', (e) => {
         return;
       }
       const data = new FormData(form);
+      data.delete('human-check');
       // Intro requests (not Speak) say where the visitor came from, in the subject and the email.
       const isLead = form.dataset.adsConversion !== 'off';
       const leadId = newLeadId();
