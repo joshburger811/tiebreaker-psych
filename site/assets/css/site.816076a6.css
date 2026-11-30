@@ -319,9 +319,9 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .pod-list li > div > span { color: var(--muted); font-size: .88rem; line-height: 1.4; }
 .pod-tile { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 10px; background: var(--ink); color: #fff; font: 800 .9rem var(--display); letter-spacing: .02em; }
 .press-band { background: #fff; color: var(--muted); padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
-.press-band-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
+.press-band-grid { --press-col: 18.5rem; --press-pad: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: minmax(0, var(--press-col)) repeat(2, minmax(0, calc(var(--press-col) + var(--press-pad)))); gap: clamp(1.5rem, 4vw, 3rem); }
 .press-band-grid > :first-child { grid-column: 1 / -1; }
-.press-band-grid > * + * + * { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 3vw, 2.5rem); }
+.press-band-grid > * + * + * { border-left: 1px solid var(--line); padding-left: var(--press-pad); }
 .press-band-grid article { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
 .press-band-grid article > .text-link { align-self: start; justify-self: start; }
 .press-band h3 { text-wrap: balance; }
