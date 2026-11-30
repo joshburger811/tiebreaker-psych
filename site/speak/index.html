@@ -22,6 +22,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.1bf25666.css">
 
+<style>
+/* Draft speaking content (page-only styles) */
+.draft-tag { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border-radius: 6px; background: #fff3c4; color: #6b5200; font-size: .72rem; font-weight: 600; letter-spacing: .02em; vertical-align: middle; white-space: nowrap; }
+.speak-block { margin-top: 1.75rem; }
+.speak-block h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+.speak-topics { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.speak-topics li { display: grid; gap: .15rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.speak-topics strong { color: var(--ink); font-size: .98rem; }
+.speak-topics span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.speak-facts { display: grid; gap: .5rem; margin-top: 1.25rem; font-size: .95rem; }
+.speak-facts p { margin: 0; }
+.speak-facts strong { color: var(--ink); }
+.speaker-kit { display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; align-items: start; }
+.speaker-kit img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: var(--radius-lg); }
+.speaker-kit h2 { margin-top: 0; }
+.speaker-bio { padding: 1.25rem 1.5rem; border-left: 3px solid var(--brand); background: #fff; border-radius: 0 var(--radius) var(--radius) 0; }
+.speaker-bio p { margin: 0; }
+.speaker-kit .kit-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+@media (max-width: 920px) { .form-intro .speak-block, .form-intro .speak-facts { display: none; } .speak-mobile { display: block !important; } }
+@media (max-width: 640px) { .speaker-kit { grid-template-columns: 1fr; gap: 1.25rem; } .speaker-kit img { max-width: 180px; } }
+</style>
 </head>
 <body class="">
 
@@ -55,6 +76,19 @@
       <p class="eyebrow">Speaking &amp; Presentations</p>
       <h1>Invite Josh to speak</h1>
       <p>Josh speaks to athletes, coaches, parents, and organizations about the mental skills and strategies that can help athletes perform at their best. Tell him a bit about your event and he'll be in contact with you soon.</p>
+      <div class="speak-block">
+        <h2>Popular talks <span class="draft-tag">Draft: Josh to confirm</span></h2>
+        <ul class="speak-topics">
+          <li><strong>Master the Inner Game</strong><span>Confidence, focus and composure under pressure. For athletes and teams.</span></li>
+          <li><strong>Preparing Mentally for Competition</strong><span>Routines and mental skills players can use before and during matches. For coaches.</span></li>
+          <li><strong>Supporting Your Athlete&rsquo;s Mental Game</strong><span>How parents can help with nerves, setbacks and motivation. For parents.</span></li>
+          <li><strong>Building a Mentally Tough Team</strong><span>Leadership, communication, handling setbacks and team cohesion. For teams and coaches.</span></li>
+        </ul>
+      </div>
+      <div class="speak-facts">
+        <p><strong>Formats:</strong> keynotes, workshops, panels and multi-week courses, plus podcast and media interviews. In person or virtual. <span class="draft-tag">Draft</span></p>
+        <p><strong>Past hosts:</strong> International Tennis Hall of Fame, RSPA New England, and podcasts including ParentingAces and Mind Games. <a class="text-link" href="/media">See all media <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
     </div>
     <div class="form-card">
 <form class="intro-form" data-intro-form data-thanks="/thanks-speak" data-ads-conversion="off" data-ga-event="speaking_request" data-success="Thanks! Josh will be in contact with you soon about your event." action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -78,6 +112,42 @@
   <button class="btn btn-primary btn-block" type="submit">Send my invitation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <p class="form-status" role="status" aria-live="polite" data-form-status></p>
 </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint speak-mobile" style="display:none">
+  <div class="container">
+      <div class="speak-block">
+        <h2>Popular talks <span class="draft-tag">Draft: Josh to confirm</span></h2>
+        <ul class="speak-topics">
+          <li><strong>Master the Inner Game</strong><span>Confidence, focus and composure under pressure. For athletes and teams.</span></li>
+          <li><strong>Preparing Mentally for Competition</strong><span>Routines and mental skills players can use before and during matches. For coaches.</span></li>
+          <li><strong>Supporting Your Athlete&rsquo;s Mental Game</strong><span>How parents can help with nerves, setbacks and motivation. For parents.</span></li>
+          <li><strong>Building a Mentally Tough Team</strong><span>Leadership, communication, handling setbacks and team cohesion. For teams and coaches.</span></li>
+        </ul>
+      </div>
+      <div class="speak-facts">
+        <p><strong>Formats:</strong> keynotes, workshops, panels and multi-week courses, plus podcast and media interviews. In person or virtual. <span class="draft-tag">Draft</span></p>
+        <p><strong>Past hosts:</strong> International Tennis Hall of Fame, RSPA New England, and podcasts including ParentingAces and Mind Games. <a class="text-link" href="/media">See all media <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container speaker-kit">
+    <img src="/assets/img/josh.jpg" srcset="/assets/img/josh-640.webp 640w" sizes="220px" alt="Portrait of Josh Burger" width="640" height="852" loading="lazy">
+    <div>
+      <p class="eyebrow">Speaker kit</p>
+      <h2>For event organizers and hosts <span class="draft-tag">Draft: Josh to confirm</span></h2>
+      <p>Feel free to use this bio and photo in your event materials.</p>
+      <div class="speaker-bio">
+        <p>Josh Burger, M.S. is a Sport Psychology Coach and the founder of Tiebreaker Psych. A former all-conference tennis player at Clark University, he earned a master&rsquo;s degree in sport psychology from California State University, Long Beach, and has coached at the International Tennis Hall of Fame and at Division I Sacred Heart University. He co-hosts the Tennis IQ Podcast and has been featured in Forbes and Racquet. Josh helps athletes, coaches, parents and teams of all sports master the mental side of the game.</p>
+      </div>
+      <div class="kit-actions">
+        <a class="btn btn-ghost btn-sm" href="/assets/img/josh.jpg" download>Download headshot</a>
+        <a class="btn btn-primary btn-sm" href="#main">Invite Josh to speak</a>
+      </div>
     </div>
   </div>
 </section>
