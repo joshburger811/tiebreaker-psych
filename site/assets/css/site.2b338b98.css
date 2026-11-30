@@ -117,7 +117,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .section-cta { padding-top: 0; }
 .section-tight { padding-top: clamp(2rem, 4vw, 3rem); }
 /* Homepage: less blank space between sections. */
-.page-home .section { padding: clamp(2.75rem, 5.5vw, 4rem) 0; }
+.page-home .section { padding: clamp(2rem, 4vw, 3rem) 0; }
 .page-home #get-started { padding-top: clamp(1.75rem, 3vw, 2.25rem); }
 .section-tint { background: var(--tint); }
 .section-dark { background: var(--ink); color: #c9ced6; }
@@ -566,3 +566,6 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
   .fw-serif { font-size: 1.25rem; }
   .featured-more { margin-left: 0; }
 }
+
+/* Homepage: "For parents" section */
+.section-note { max-width: 680px; margin: 2rem 0 0; color: var(--muted); font-size: 1.05rem; }
