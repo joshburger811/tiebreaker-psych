@@ -116,6 +116,9 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
 .section-cta { padding-top: 0; }
 .section-tight { padding-top: clamp(2rem, 4vw, 3rem); }
+/* Homepage: less blank space between sections. */
+.page-home .section { padding: clamp(2.75rem, 5.5vw, 4rem) 0; }
+.page-home #get-started { padding-top: clamp(1.75rem, 3vw, 2.25rem); }
 .section-tint { background: var(--tint); }
 .section-dark { background: var(--ink); color: #c9ced6; }
 .section-dark h2, .section-dark h3 { color: #fff; }
