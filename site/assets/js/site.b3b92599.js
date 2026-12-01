@@ -95,8 +95,8 @@ const gaEvent = (name, params = {}) => {
 };
 // Counts a lead, then runs `done` (if given) once Google Ads has the event, or after
 // 1.5 seconds at most, so leaving the page right after doesn't lose the conversion.
-// With ads = false (forms marked data-ads-conversion="off", such as Speak), only the GA4
-// event is sent, not the intro-session Ads conversion. `event` is the GA4 event name
+// Every form sends the Google Ads and ChatGPT ads conversions (intro, team and Speak requests
+// all count). With ads = false, only the GA4 event is sent. `event` is the GA4 event name
 // (forms can set their own with data-ga-event, e.g. Speak's speaking_request).
 // Enhanced conversions: gives Google the visitor's email and phone with the lead, which the
 // Google tag hashes in the browser before sending, so Ads can match more leads to ad clicks.
@@ -369,7 +369,8 @@ document.addEventListener('click', (e) => {
       }
       const data = new FormData(form);
       data.delete('human-check');
-      // Intro requests (not Speak) say where the visitor came from, in the subject and the email.
+      // Intro requests (not team or Speak, marked data-ads-conversion="off") say where the visitor
+      // came from, in the subject and the email, and go to the leads sheet.
       const isLead = form.dataset.adsConversion !== 'off';
       const leadId = newLeadId();
       if (isLead) {
@@ -390,7 +391,7 @@ document.addEventListener('click', (e) => {
           // Forms with data-thanks go to that thank-you page once the request is sent.
           const thanks = form.dataset.thanks;
           if (isLead) sendLeadToSheet(data, leadId);
-          trackLead(thanks ? () => { location.href = thanks; } : undefined, isLead, form.dataset.gaEvent || 'generate_lead', userData, leadId);
+          trackLead(thanks ? () => { location.href = thanks; } : undefined, true, form.dataset.gaEvent || 'generate_lead', userData, leadId);
           status.textContent = form.dataset.success || 'Thanks! Josh will be in touch soon to schedule your free session.';
           status.classList.add('ok');
         } catch {
