@@ -575,6 +575,14 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
   .featured-more { margin-left: 0; }
 }
 
+/* Landing pages: tighter "Trusted by" + "Featured in" rows */
+.page-landing .trust:has(+ .featured) .trust-row { gap: .6rem 2rem; padding-block: 1.1rem .4rem; }
+.page-landing .featured-row { gap: .6rem 2rem; padding-block: .4rem 1.1rem; }
+@media (max-width: 640px) {
+  .page-landing .trust:has(+ .featured) .trust-row { gap: .5rem; padding-block: 1rem .3rem; }
+  .page-landing .featured-row { gap: .5rem; padding-block: .6rem 1rem; }
+}
+
 /* Homepage: "For parents" section */
 .section-note { max-width: 680px; margin: 2rem 0 0; color: var(--muted); font-size: 1.05rem; }
 
