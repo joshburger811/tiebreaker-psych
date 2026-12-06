@@ -607,3 +607,8 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .page-pricing .faq-cta h2 { margin-bottom: .35rem; }
 .page-pricing .faq-cta p { margin: 0 0 1rem; }
 @media (max-width: 820px) { .page-pricing .pricing-grid { gap: .9rem; } }
+/* Homepage option: free-session form in the top banner, beside the headline. */
+.hero-grid > .hero-form { position: static; align-self: center; }
+.hero-form .option-label { font-family: var(--display); font-size: 1.15rem; }
+.page-home #reach-out { padding-top: clamp(1.75rem, 3vw, 2.25rem); }
+@media (max-width: 920px) { .hero-grid > .hero-form { margin-top: .5rem; } }
