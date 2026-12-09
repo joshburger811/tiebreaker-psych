@@ -127,14 +127,16 @@ const leadUserData = (email, phone) => {
   else if (digits.length === 11 && digits[0] === '1') data.phone_number = `+${digits}`;
   return data;
 };
-const trackLead = (done, ads = true, event = 'generate_lead', userData = {}, leadId = newLeadId()) => {
+// `label` picks the Google Ads conversion: intro requests use ADS_CONVERSION.label; the Mental
+// Toughness guide form sets data-ads-label to the separate "Guide sign-up" conversion.
+const trackLead = (done, ads = true, event = 'generate_lead', userData = {}, leadId = newLeadId(), label = ADS_CONVERSION.label) => {
   let called = false;
   const finish = () => { if (!called && done) { called = true; done(); } };
   gaEvent(event);
   if (ads) chatgptLead(leadId);
   if (adsOn && ads) {
     if (Object.keys(userData).length) gtag('set', 'user_data', userData);
-    gtag('event', 'conversion', { send_to: `${ADS_CONVERSION.id}/${ADS_CONVERSION.label}`, event_callback: finish });
+    gtag('event', 'conversion', { send_to: `${ADS_CONVERSION.id}/${label}`, event_callback: finish });
     setTimeout(finish, 1500);
   } else finish();
 };
@@ -410,7 +412,7 @@ document.addEventListener('click', (e) => {
           // Forms with data-thanks go to that thank-you page once the request is sent.
           const thanks = form.dataset.thanks;
           if (isLead) sendLeadToSheet(data, leadId);
-          trackLead(thanks ? () => { location.href = thanks; } : undefined, true, form.dataset.gaEvent || 'generate_lead', userData, leadId);
+          trackLead(thanks ? () => { location.href = thanks; } : undefined, true, form.dataset.gaEvent || 'generate_lead', userData, leadId, form.dataset.adsLabel || ADS_CONVERSION.label);
           status.textContent = form.dataset.success || 'Thanks! Josh will be in touch soon to schedule your free session.';
           status.classList.add('ok');
         } catch {
