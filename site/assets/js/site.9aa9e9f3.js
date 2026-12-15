@@ -60,22 +60,30 @@ const leadSource = (() => {
   } catch { /* storage blocked: fall through */ }
   return 'Website';
 })();
-// The Google Ads click ID (gclid) from the ad the visitor clicked, kept in this browser for 90 days
-// (as long as Google Ads accepts conversion uploads). It goes with each intro request, in the
-// email and in the leads sheet's "Click ID" column, so a lead can be matched to its campaign and
-// keyword, and "Became a client" uploads can credit the right ad.
-const CLICK_ID_KEY = 'tbp-gclid';
-const adClickId = (() => {
+// The Google Ads click IDs from the ad the visitor clicked, kept in this browser for 90 days
+// (as long as Google Ads accepts conversion uploads). Most clicks carry a gclid; clicks on
+// iPhones and iPads with Apple's privacy protections carry a wbraid or gbraid instead. They go
+// with each intro request, in the email and in the leads sheet (gclid in the "Click ID" column,
+// wbraid and gbraid in their own columns), so a lead can be matched to its campaign and keyword,
+// and "Became a client" uploads can credit the right ad. A new ad click replaces all three.
+const CLICK_ID_KEYS = { gclid: 'tbp-gclid', wbraid: 'tbp-wbraid', gbraid: 'tbp-gbraid' };
+const adClick = (() => {
+  const ids = { gclid: '', wbraid: '', gbraid: '' };
   try {
-    const id = new URLSearchParams(location.search).get('gclid');
-    if (id) {
-      localStorage.setItem(CLICK_ID_KEY, JSON.stringify({ id, t: Date.now() }));
-      return id;
+    const p = new URLSearchParams(location.search);
+    const fresh = Object.keys(CLICK_ID_KEYS).some((k) => p.get(k));
+    for (const [k, key] of Object.entries(CLICK_ID_KEYS)) {
+      if (fresh) {
+        ids[k] = p.get(k) || '';
+        if (ids[k]) localStorage.setItem(key, JSON.stringify({ id: ids[k], t: Date.now() }));
+        else localStorage.removeItem(key);
+      } else {
+        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+        if (saved && saved.id && Date.now() - saved.t < 90 * 864e5) ids[k] = saved.id;
+      }
     }
-    const saved = JSON.parse(localStorage.getItem(CLICK_ID_KEY) || 'null');
-    if (saved && saved.id && Date.now() - saved.t < 90 * 864e5) return saved.id;
   } catch { /* storage blocked: fall through */ }
-  return '';
+  return ids;
 })();
 // Intro requests are also added to the "Tiebreaker Psych - Google Ads Leads" sheet, through the
 // sheet's Apps Script web app. The key is public (it's in this file); it only filters out junk.
@@ -100,7 +108,9 @@ const sendLeadToSheet = (data, leadId) => {
         phone: data.get('phone') || '',
         answers,
         came_from: leadSource,
-        gclid: adClickId,
+        gclid: adClick.gclid,
+        wbraid: adClick.wbraid,
+        gbraid: adClick.gbraid,
         is_test: !ADS_LIVE_HOSTS.includes(location.hostname),
       }),
     }).catch(() => {});
@@ -396,7 +406,9 @@ document.addEventListener('click', (e) => {
       if (isLead) {
         data.set('subject', `${data.get('subject') || 'New free intro session request'} - from ${leadSource}`);
         data.set('Came from', leadSource);
-        if (adClickId) data.set('Google click ID', adClickId);
+        if (adClick.gclid) data.set('Google click ID', adClick.gclid);
+        if (adClick.wbraid) data.set('Google iPhone click ID (wbraid)', adClick.wbraid);
+        if (adClick.gbraid) data.set('Google iPhone click ID (gbraid)', adClick.gbraid);
       }
       if (form.action && form.getAttribute('action')) {
         sending = true;
