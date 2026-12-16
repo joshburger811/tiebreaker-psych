@@ -88,13 +88,21 @@ const adClick = (() => {
 // Intro requests are also added to the "Tiebreaker Psych - Google Ads Leads" sheet, through the
 // sheet's Apps Script web app. The key is public (it's in this file); it only filters out junk.
 // Requests sent from preview links or localhost are marked "Test lead: Yes" in the sheet.
+// Forms that aren't counted as ad leads (data-ads-conversion="off") can still go to the sheet
+// with data-leads-sheet, like the Services team proposal form.
 const LEADS_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzrIzE3ubJwHrdnU4uW037Btq7nghTrCB64aNHhsjKg9wvaXkfckSWkY5zdgDUSSw/exec';
 const LEADS_SHEET_KEY = 'tbp-site-3432a99104288c4e';
-const sendLeadToSheet = (data, leadId) => {
+const sendLeadToSheet = (data, leadId, form) => {
   try {
     const age = data.get('athlete-age');
     const heard = data.get('heard-about');
-    const answers = [data.get('sport'), age && `Athlete age: ${age}`, heard && `Heard about us: ${heard}`, data.get('message')].filter(Boolean).join('; ');
+    // Team proposal (Services) and speaking (Speak) requests start with the form's
+    // data-leads-sheet label and list their details, so they stand out in the sheet.
+    const v = (k, label) => data.get(k) && (label ? `${label}: ${data.get(k)}` : data.get(k));
+    const label = form.dataset.leadsSheet;
+    const extra = label ? [label, v('organization', 'Organization'), v('sport-level'), v('roster-size', 'Athletes'),
+      v('format', 'Format'), v('season-dates', 'Season'), v('event-date', 'Event date'), v('audience', 'Audience size')] : [];
+    const answers = [...extra, data.get('sport'), age && `Athlete age: ${age}`, heard && `Heard about us: ${heard}`, data.get('message')].filter(Boolean).join('; ');
     fetch(LEADS_SHEET_URL, {
       method: 'POST',
       mode: 'no-cors',
@@ -423,7 +431,7 @@ document.addEventListener('click', (e) => {
           form.reset();
           // Forms with data-thanks go to that thank-you page once the request is sent.
           const thanks = form.dataset.thanks;
-          if (isLead) sendLeadToSheet(data, leadId);
+          if (isLead || form.hasAttribute('data-leads-sheet')) sendLeadToSheet(data, leadId, form);
           trackLead(thanks ? () => { location.href = thanks; } : undefined, true, form.dataset.gaEvent || 'generate_lead', userData, leadId, form.dataset.adsLabel || ADS_CONVERSION.label);
           status.textContent = form.dataset.success || 'Thanks! Josh will be in touch soon to schedule your free session.';
           status.classList.add('ok');
