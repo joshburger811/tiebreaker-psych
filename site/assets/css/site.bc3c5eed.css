@@ -173,7 +173,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .contact-card:hover { border-color: var(--ink); }
 .contact-card svg { width: 22px; height: 22px; color: var(--brand); }
 .contact-card small { display: block; font-weight: 500; color: var(--muted); font-size: .8rem; }
-.option-label, .form-intro .option-label { display: flex; align-items: center; gap: .6rem; margin: 1.75rem 0 .75rem; font-weight: 700; color: var(--ink); }
+.option-label { display: flex; align-items: center; gap: .6rem; margin: 1.75rem 0 .75rem; font-weight: 700; color: var(--ink); }
 .option-num { display: inline-grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--brand); color: #fff; font-size: .85rem; }
 .form-card .option-label { margin-top: 0; margin-bottom: .35rem; }
 .form-card .option-note { color: var(--muted); margin: 0 0 1.25rem; }
@@ -382,10 +382,16 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 @media (min-width: 921px) {
   .form-intro .eyebrow { margin-bottom: .6rem; }
   .form-intro h2 { font-size: clamp(1.6rem, 2.3vw, 2rem); margin-bottom: .5em; }
-  .form-intro { display: flex; flex-direction: column; align-self: stretch; }
-  .form-intro .option-label { margin: .75rem 0 .5rem; }
-  .form-intro .contact-cards { margin-top: 0; gap: .5rem; }
-  .form-intro .contact-card { padding: .6rem 1rem; }
+  .form-intro, .form-direct { display: flex; flex-direction: column; align-self: stretch; }
+  /* Form on the right; heading, contact boxes and photo on the left. */
+  .form-first { grid-template-areas: "intro form" "direct form"; grid-template-rows: auto 1fr; row-gap: 0; }
+  .form-first .form-intro { grid-area: intro; }
+  .form-first .form-card { grid-area: form; }
+  .form-direct { grid-area: direct; }
+  .form-direct .option-label { margin: .75rem 0 .5rem; }
+  .form-direct .contact-cards { margin-top: 0; gap: .5rem; }
+  .form-direct .contact-card { padding: .6rem 1rem; }
+  .option-label.narrow-only { display: none; }
   /* The photo fills the rest of the column, so it ends level with the bottom of the form. */
   .form-photo { margin-top: 1.25rem; flex: 1 1 0; height: 0; min-height: 200px; aspect-ratio: auto; }
 }
@@ -410,6 +416,11 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
   .service-card > img, .service-card:nth-child(even) > img { order: 0; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
   .form-card { position: static; }
   .form-photo { display: none; }
+  /* Phones and tablets: the request form comes first, then the contact boxes. */
+  .form-first { gap: 1.25rem; }
+  .form-first .form-intro p:last-child { margin-bottom: 0; }
+  .form-direct .option-label, .form-direct .contact-cards { margin-top: 0; }
+  .option-label.wide-only { display: none; }
   .about-photo { max-width: 200px; margin: 0 auto; order: -1; }
   .about-photo img { aspect-ratio: 1; border-radius: 50%; object-position: center 18%; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
