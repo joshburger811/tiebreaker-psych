@@ -37,6 +37,11 @@
 @media (min-width: 700px) { .who-for .benefit-grid .benefit { flex-basis: calc((100% - 1.25rem) / 2); } }
 .t-top .t-label { display: block; font-weight: 400; font-size: .85rem; opacity: .75; }
 .t-top .section-head { margin-bottom: 1.25rem; }
+.check-row { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: end; }
+.check-row .field-check { grid-template-columns: auto auto; align-items: center; gap: .6rem; }
+.check-row .field-check input { width: 4.5rem; padding: .7rem .75rem; text-align: center; }
+.check-row .btn { white-space: nowrap; }
+@media (max-width: 520px) { .check-row { grid-template-columns: 1fr; } .check-row .field-check { justify-content: space-between; } .check-row .field-check > span { font-size: .85rem; } }
 </style>
 </head>
 <body class="page-home">
@@ -147,10 +152,9 @@
     <option>ChatGPT</option>
     <option>Other</option>
   </select></label>
-  <label class="field"><span>Why are you interested in working with a sport psychology coach? <em>(Please be detailed.)</em></span><textarea name="message" rows="5" required></textarea></label>
-  <label class="field field-check"><span>Easy spam check: what is <span data-check-q>3 + 4</span>?</span><input type="text" name="human-check" inputmode="numeric" autocomplete="off" maxlength="3" required data-check-answer></label>
+  <label class="field"><span>Why are you interested in working with a sport psychology coach? <em>(Please be detailed.)</em></span><textarea name="message" rows="3" required></textarea></label>
+  <div class="check-row"><label class="field field-check "><span>Easy spam check: what is <span data-check-q>3 + 4</span>?</span><input type="text" name="human-check" inputmode="numeric" autocomplete="off" maxlength="3" required data-check-answer></label><button class="btn btn-primary btn-block" type="submit">Request my free session <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-  <button class="btn btn-primary btn-block" type="submit">Request my free session <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <p class="form-note">Sessions are available for athletes of all ages, sports, and levels. If an athlete is under 18, their parent should inquire on their behalf.</p>
   <p class="form-status" role="status" aria-live="polite" data-form-status></p>
 </form>
