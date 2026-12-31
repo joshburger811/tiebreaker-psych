@@ -27,6 +27,23 @@ if (adsOn) {
   !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
   window.oaiq('init', { pixelId: OPENAI_PIXEL_ID });
 }
+// Meta (Facebook and Instagram) ads pixel. Same rule as the others: only runs on the live site.
+// Kept to the minimum needed to count ads results: page views and one "Lead" event per intro
+// request (no names, emails, phone numbers or form answers are sent), with Meta's automatic
+// form-field and button-click collection turned off. Empty ID = pixel off.
+const META_PIXEL_ID = '';
+if (adsOn && META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('set', 'autoConfig', false, META_PIXEL_ID);
+  window.fbq('init', META_PIXEL_ID);
+  window.fbq('track', 'PageView');
+}
+const metaLead = (id) => {
+  try {
+    if (!adsOn || !META_PIXEL_ID || !window.fbq) return;
+    window.fbq('track', 'Lead', {}, { eventID: id });
+  } catch { /* tracking must never get in the way of the form */ }
+};
 const newLeadId = () => (window.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 const chatgptLead = (id = newLeadId()) => {
   try {
@@ -50,6 +67,7 @@ const leadSource = (() => {
     const utm = (p.get('utm_source') || '').toLowerCase();
     let src = '';
     if (p.has('oppref') || utm.includes('chatgpt') || utm.includes('openai')) src = 'ChatGPT ad';
+    else if (p.has('fbclid') || /^(facebook|instagram|fb|ig|meta)/.test(utm)) src = 'Meta ad';
     else if (p.has('gclid') || p.has('gbraid') || p.has('wbraid')) src = 'Google ad';
     if (src) {
       localStorage.setItem(LEAD_SOURCE_KEY, JSON.stringify({ src, t: Date.now() }));
@@ -85,6 +103,17 @@ const adClick = (() => {
   } catch { /* storage blocked: fall through */ }
   return ids;
 })();
+// The Meta ads click ID (fbclid) from the ad the visitor clicked, kept for 90 days like the Google
+// ones, so a request can be traced back to a Meta ad in the email and the leads sheet.
+const metaClickId = (() => {
+  try {
+    const fresh = new URLSearchParams(location.search).get('fbclid');
+    if (fresh) { localStorage.setItem('tbp-fbclid', JSON.stringify({ id: fresh, t: Date.now() })); return fresh; }
+    const saved = JSON.parse(localStorage.getItem('tbp-fbclid') || 'null');
+    if (saved && saved.id && Date.now() - saved.t < 90 * 864e5) return saved.id;
+  } catch { /* storage blocked: fall through */ }
+  return '';
+})();
 // Intro requests are also added to the "Tiebreaker Psych - Google Ads Leads" sheet, through the
 // sheet's Apps Script web app. The key is public (it's in this file); it only filters out junk.
 // Requests sent from preview links or localhost are marked "Test lead: Yes" in the sheet.
@@ -119,6 +148,7 @@ const sendLeadToSheet = (data, leadId, form) => {
         gclid: adClick.gclid,
         wbraid: adClick.wbraid,
         gbraid: adClick.gbraid,
+        fbclid: metaClickId,
         is_test: !ADS_LIVE_HOSTS.includes(location.hostname),
       }),
     }).catch(() => {});
@@ -151,7 +181,7 @@ const trackLead = (done, ads = true, event = 'generate_lead', userData = {}, lea
   let called = false;
   const finish = () => { if (!called && done) { called = true; done(); } };
   gaEvent(event);
-  if (ads) chatgptLead(leadId);
+  if (ads) { chatgptLead(leadId); metaLead(leadId); }
   if (adsOn && ads) {
     if (Object.keys(userData).length) gtag('set', 'user_data', userData);
     gtag('event', 'conversion', { send_to: `${ADS_CONVERSION.id}/${label}`, event_callback: finish });
@@ -417,6 +447,7 @@ document.addEventListener('click', (e) => {
         if (adClick.gclid) data.set('Google click ID', adClick.gclid);
         if (adClick.wbraid) data.set('Google iPhone click ID (wbraid)', adClick.wbraid);
         if (adClick.gbraid) data.set('Google iPhone click ID (gbraid)', adClick.gbraid);
+        if (metaClickId) data.set('Meta click ID (fbclid)', metaClickId);
       }
       if (form.action && form.getAttribute('action')) {
         sending = true;
