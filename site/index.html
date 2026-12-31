@@ -42,6 +42,7 @@
 .check-row { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; }
 .check-row .field-check { grid-template-columns: auto auto; align-items: center; gap: .5rem; }
 .check-row .field-check input { width: 4rem; padding: .7rem .5rem; text-align: center; }
+.check-row .field-check > span { white-space: nowrap; }
 .check-row .btn { white-space: nowrap; }
 @media (max-width: 520px) { .check-row { grid-template-columns: 1fr; } .check-row .field-check { justify-content: center; } }
 </style>
@@ -145,7 +146,7 @@
     <label class="field"><span class="sr">What sport do you play?</span><input type="text" name="sport" placeholder="What sport do you play?" required></label>
   </div>
   <label class="field"><span class="sr">How did you hear about Tiebreaker Psych? (optional)</span><select name="heard-about">
-    <option value="">How did you hear about us? (optional)</option>
+    <option value="">How did you find us? (optional)</option>
     <option>Referral from a friend, parent, or coach</option>
     <option>At a tournament or event</option>
     <option>Google Search</option>
