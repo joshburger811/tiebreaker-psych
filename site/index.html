@@ -37,6 +37,14 @@
 @media (min-width: 700px) { .who-for .benefit-grid .benefit { flex-basis: calc((100% - 1.25rem) / 2); } }
 .t-top .t-label { display: block; font-weight: 400; font-size: .85rem; opacity: .75; }
 .t-top .section-head { margin-bottom: 1.25rem; }
+.step-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .88rem; font-weight: 600; color: var(--ink); }
+.step-track { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin: .4rem 0 .25rem; }
+.step-track span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .25s; }
+.step-actions { display: flex; gap: .75rem; }
+.step-actions .btn { flex: 1; }
+.step-actions .btn-back { flex: 0 0 auto; }
+[data-step][hidden] { display: none; }
+[data-step] { display: grid; gap: 1.1rem; }
 @media (min-width:1081px) and (max-width:1340px){.header-actions .btn-sm{padding-left:.8rem;padding-right:.8rem;font-size:.85rem;white-space:nowrap}.header-actions{gap:.6rem}}
 </style>
 </head>
@@ -126,19 +134,25 @@
       <p class="option-label wide-only"><span class="option-num">2</span>Or fill out this form</p>
       <p class="option-label narrow-only"><span class="option-num">1</span>Fill out this form</p>
       <p class="option-note">Josh will reach out to you to set up your free intro session. Sessions focus on the mental side of performance (confidence, focus, handling pressure, etc.), rather than athletic skills or technique.</p>
-<form class="intro-form" data-intro-form data-spam-check data-thanks="/thanks" action="https://api.web3forms.com/submit" method="POST" novalidate>
+<form class="intro-form" data-intro-form data-steps data-spam-check data-thanks="/thanks" action="https://api.web3forms.com/submit" method="POST" novalidate>
   <input type="hidden" name="access_key" value="a82c8269-57c3-4bc4-a717-26ce466a59ac">
   <input type="hidden" name="subject" value="New free intro session request">
   <input type="hidden" name="from_name" value="Tiebreaker Psych website">
-  <div class="field-row">
-    <label class="field"><span>Full name</span><input type="text" name="full-name" autocomplete="name" required></label>
-    <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+  <div class="step-head"><span data-step-label>Step 1 of 2</span></div>
+  <div class="step-track"><span data-step-bar></span></div>
+  <div data-step>
+    <div class="field-row">
+      <label class="field"><span>Full name</span><input type="text" name="full-name" autocomplete="name" required></label>
+      <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+    </div>
+    <div class="field-row">
+      <label class="field"><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" required></label>
+      <label class="field"><span>What sport do you play?</span><input type="text" name="sport" required></label>
+    </div>
+    <button class="btn btn-primary btn-block" type="button" data-next>Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <div class="field-row">
-    <label class="field"><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" required></label>
-    <label class="field"><span>What sport do you play?</span><input type="text" name="sport" required></label>
-  </div>
-  <label class="field"><span>How did you hear about Tiebreaker Psych? <em>(optional)</em></span><select name="heard-about">
+  <div data-step hidden>
+    <label class="field"><span>How did you hear about Tiebreaker Psych? <em>(optional)</em></span><select name="heard-about">
     <option value="">Choose one</option>
     <option>Referral from a friend, parent, or coach</option>
     <option>At a tournament or event</option>
@@ -148,10 +162,11 @@
     <option>ChatGPT</option>
     <option>Other</option>
   </select></label>
-  <label class="field"><span>Why are you interested in working with a sport psychology coach? <em>(Please be detailed.)</em></span><textarea name="message" rows="5" required></textarea></label>
-  <label class="field field-check"><span>Easy spam check: what is <span data-check-q>3 + 4</span>?</span><input type="text" name="human-check" inputmode="numeric" autocomplete="off" maxlength="3" required data-check-answer></label>
+    <label class="field"><span>Why are you interested in working with a sport psychology coach? <em>(Please be detailed.)</em></span><textarea name="message" rows="4" required></textarea></label>
+    <label class="field field-check "><span>Easy spam check: what is <span data-check-q>3 + 4</span>?</span><input type="text" name="human-check" inputmode="numeric" autocomplete="off" maxlength="3" required data-check-answer></label>
+    <div class="step-actions"><button class="btn btn-ghost btn-back" type="button" data-back>Back</button><button class="btn btn-primary btn-block" type="submit">Request my free intro session <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
   <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-  <button class="btn btn-primary btn-block" type="submit">Request my free intro session <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <p class="form-note">Sessions are available for athletes of all ages, sports, and levels. If an athlete is under 18, their parent should inquire on their behalf.</p>
   <p class="form-status" role="status" aria-live="polite" data-form-status></p>
 </form>
@@ -366,6 +381,48 @@
     <p>Sessions available virtually via Zoom.</p>
   </div>
 </footer>
+<script>
+(function () {
+  var form = document.querySelector('[data-intro-form][data-steps]');
+  if (!form) return;
+  var steps = [].slice.call(form.querySelectorAll('[data-step]'));
+  var label = form.querySelector('[data-step-label]');
+  var bar = form.querySelector('[data-step-bar]');
+  var status = form.querySelector('[data-form-status]');
+  var i = 0;
+  function show(n, focus) {
+    i = n;
+    steps.forEach(function (s, k) { s.hidden = k !== i; });
+    label.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+    bar.style.width = ((i + 1) / steps.length * 100) + '%';
+    status.textContent = ''; status.className = 'form-status';
+    if (focus) { var f = steps[i].querySelector('input,textarea,select'); if (f) f.focus(); }
+  }
+  function valid() {
+    var ok = true;
+    steps[i].querySelectorAll('[required]').forEach(function (el) {
+      var bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+      el.closest('.field').classList.toggle('invalid', bad);
+      if (bad) ok = false;
+    });
+    if (!ok) { status.textContent = 'Please fill in the highlighted fields.'; status.className = 'form-status err'; }
+    return ok;
+  }
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-next],[data-back]');
+    if (!b) return;
+    if (b.hasAttribute('data-next')) { if (valid() && i < steps.length - 1) show(i + 1, true); }
+    else if (i > 0) show(i - 1, true);
+  });
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && i < steps.length - 1 && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      if (valid()) show(i + 1, true);
+    }
+  });
+  show(0, false);
+})();
+</script>
 <script src="/assets/js/site.8cc0fdb0.js" defer></script>
 </body>
 </html>
