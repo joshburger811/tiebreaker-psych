@@ -9,6 +9,7 @@
 /schedule  /  301
 /event-details  /  301
 /webinar-may2nd  /  301
+/articles/tournament-nerves-at-10  /articles/tournament-nerves-teenagers  301
 /:page/  /:page  301
 /:section/:page/  /:section/:page  301
 /pages-sitemap.xml  /sitemap.xml  301
