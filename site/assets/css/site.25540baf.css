@@ -618,3 +618,6 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .page-pricing .faq-cta h2 { margin-bottom: .35rem; }
 .page-pricing .faq-cta p { margin: 0 0 1rem; }
 @media (max-width: 820px) { .page-pricing .pricing-grid { gap: .9rem; } }
+
+/* Longer header button label: keep the header on one row on mid-size desktops */
+@media (min-width:1081px) and (max-width:1340px){.header-actions .btn-sm{padding-left:.45rem;padding-right:.45rem;font-size:.8rem;white-space:nowrap}.header-actions{gap:.5rem}}
