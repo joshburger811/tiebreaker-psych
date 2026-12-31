@@ -75,6 +75,14 @@ The site is hidden from search engines (`X-Robots-Tag` in `site/_headers`, `Disa
 
 The homepage form (`[data-intro-form]`) posts to Web3Forms (`https://api.web3forms.com/submit`), which emails each request to Josh@TiebreakerPsych.com. The hidden `access_key` field is the owner's Web3Forms key (public by design, not a secret); `botcheck` is the honeypot. If the form's `action` is removed, it falls back to opening a `mailto:` to Josh@TiebreakerPsych.com.
 
+## Tennis IQ Podcast episode pages
+
+Each episode has a page at `site/tennisiqpodcast/ep-<number>-<name>/index.html`, listed on `site/tennisiqpodcast/index.html` and in `site/sitemap.xml`.
+
+- **Source of summaries.** The Tennis IQ Podcast Substack ([tennisiqpodcast.substack.com](https://tennisiqpodcast.substack.com)) is the source. Use its posted summary and key highlights whenever they exist, lightly edited for the site (Oxford commas, never the word "psychologist"), and link to the Substack post ("Read the full summary on Substack", plus "Detailed show notes" when there is one). If an episode has no Substack post yet, keep the existing summary and link to the Substack home page. List: `https://tennisiqpodcast.substack.com/api/v1/archive?limit=20`; one post: `/api/v1/posts/<slug>` (the `body_html` field).
+- **Listen line.** Every episode page ends with `Watch the episode on YouTube · Listen on Spotify · Listen on Apple Podcasts`, where the full "Listen on Spotify" and "Listen on Apple Podcasts" texts are the links (Spotify: `https://open.spotify.com/show/11B0IGXHpIEnWFmhml7pTY`; Apple: `https://podcasts.apple.com/us/podcast/tennis-iq-podcast/id1525514686`). New episode pages get it too.
+- **Every two days** (a scheduled task runs this), check the Substack for new episodes or updated summaries, and update the matching episode pages, the podcast page list, and the sitemap so they stay current. Josh approved these routine summary updates going live automatically: make them on a `staging-podcast-<topic>` branch, check the preview at phone and desktop width, merge it, then tell Josh in one line what changed (with the live links). Anything beyond keeping summaries current (new page designs, other pages, wording that isn't from the Substack) still follows "Staging first, always".
+
 ## Checking a change locally
 
 ```sh
