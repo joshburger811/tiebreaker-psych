@@ -621,3 +621,8 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 
 /* Longer header button label: keep the header on one row on mid-size desktops */
 @media (min-width:1081px) and (max-width:1340px){.header-actions .btn-sm{padding-left:.45rem;padding-right:.45rem;font-size:.8rem;white-space:nowrap}.header-actions{gap:.5rem}}
+
+@media (min-width: 1081px) { .header-inner { gap: .75rem; } .nav { gap: 0; } .nav a { padding: .5rem .45rem; font-size: .9rem; } .header-actions { gap: .6rem; } }
+.hero-copy h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
+@media (max-width: 860px) and (min-width: 761px) { .header-inner { gap: .5rem; } .nav a { padding: .5rem .28rem; font-size: .84rem; } }
+@media (max-width: 1140px) and (min-width: 1081px) { .nav a { padding: .5rem .3rem; font-size: .85rem; } }
