@@ -464,7 +464,7 @@ document.addEventListener('click', (e) => {
           const thanks = form.dataset.thanks;
           if (isLead || form.hasAttribute('data-leads-sheet')) sendLeadToSheet(data, leadId, form);
           trackLead(thanks ? () => { location.href = thanks; } : undefined, true, form.dataset.gaEvent || 'generate_lead', userData, leadId, form.dataset.adsLabel || ADS_CONVERSION.label);
-          status.textContent = form.dataset.success || 'Thanks! Josh will be in touch soon to schedule your free session.';
+          status.textContent = form.dataset.success || 'Thanks! Josh will be in touch soon to schedule your free intro session.';
           status.classList.add('ok');
         } catch {
           status.textContent = 'Something went wrong. Please email Josh@TiebreakerPsych.com or call/text (203) 814-0342.';
