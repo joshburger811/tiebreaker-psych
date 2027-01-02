@@ -625,3 +625,4 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 @media (min-width: 1081px) { .header-inner { gap: .75rem; } .nav { gap: 0; } .nav a { padding: .5rem .45rem; font-size: .9rem; } .header-actions { gap: .6rem; } }
 @media (max-width: 860px) and (min-width: 761px) { .header-inner { gap: .5rem; } .nav a { padding: .5rem .28rem; font-size: .84rem; } }
 @media (max-width: 1140px) and (min-width: 1081px) { .nav a { padding: .5rem .3rem; font-size: .85rem; } }
+.page-pricing .price-card .savings { color: var(--brand); font-weight: 700; margin: 0 0 .6rem; }
